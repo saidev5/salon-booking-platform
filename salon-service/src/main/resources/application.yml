@@ -1,0 +1,17 @@
+server:
+  port: 5002
+
+spring:
+  application:
+    name: salon-service
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/salon_db
+    username: postgres
+    password: postgres
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    open-in-view: false
