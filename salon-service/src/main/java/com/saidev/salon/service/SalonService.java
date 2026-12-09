@@ -62,7 +62,7 @@ public class SalonService {
                 .orElseThrow(() -> new SalonNotFoundException(id));
     }
 
-    // Null times are left for step 6 (bean validation); here we only check ordering.
+    // Nulls are rejected by @NotNull on SalonRequest; this guard keeps the service safe if called directly.
     private void validateHours(SalonRequest request) {
         if (request.openTime() != null && request.closeTime() != null
                 && !request.openTime().isBefore(request.closeTime())) {

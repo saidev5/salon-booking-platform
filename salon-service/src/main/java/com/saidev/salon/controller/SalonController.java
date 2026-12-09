@@ -5,6 +5,7 @@ import com.saidev.salon.dto.SalonResponse;
 import com.saidev.salon.service.SalonService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -26,7 +27,7 @@ public class SalonController {
     }
 
     @PostMapping
-    public ResponseEntity<SalonResponse> createSalon(@RequestBody SalonRequest request) {
+    public ResponseEntity<SalonResponse> createSalon(@Valid @RequestBody SalonRequest request) {
         return ResponseEntity.status(HttpStatus.CREATED).body(salonService.createSalon(request));
     }
 
@@ -46,7 +47,7 @@ public class SalonController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<SalonResponse> updateSalon(@PathVariable Long id, @RequestBody SalonRequest request) {
+    public ResponseEntity<SalonResponse> updateSalon(@PathVariable Long id, @Valid @RequestBody SalonRequest request) {
         return ResponseEntity.ok(salonService.updateSalon(id, request));
     }
 }
