@@ -1,0 +1,21 @@
+server:
+  port: 5000
+
+spring:
+  application:
+    name: api-gateway
+
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: salon-service
+              uri: lb://SALON-SERVICE
+              predicates:
+                - Path=/api/salons/**
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
